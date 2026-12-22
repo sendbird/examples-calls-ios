@@ -29,6 +29,49 @@ In order to receive an incoming DirectCall, you must implement either Remote Not
 Examples in this repository use basic Remote Notifications to receive an incoming call. For a DirectCall example app using VoIP Notifications, please refer to our [QuickStart sample](https://github.com/sendbird/quickstart-calls-ios).
 
 
+## Configure guest login
+
+Create or select a Calls-enabled test application in the [Sendbird Dashboard](https://dashboard.sendbird.com). Set `appId` in the example’s `AppDelegate.swift` or `SwiftUIBasicApp.swift`. Examples such as BaseSample sign in with only a user ID. If your example accepts an access token and you provide one, skip this section.
+
+**Guest login is off by default for new Sendbird applications.** Enable it only for a test application when signing in without a token. Never enable it in production for this sample.
+
+| Setting | Default | For sign-in without a token |
+| --- | --- | --- |
+| Access token permission | Deny login | Read & Write |
+
+Use a test user ID that has never been issued an access or session token. Users who have been issued a token still need one to sign in.
+
+### Option 1. Use the Sendbird CLI
+
+Use a verified Sendbird account and [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later. CLI 0.7.0 requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
+
+```sh
+npm install -g @sendbird/cli@latest
+sendbird login
+sendbird org list
+sendbird app list
+```
+
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` below with your organization ID and the same test App ID you used in the sample. Check both IDs before running any command. If an AI assistant is helping, it should explain which settings it needs to change and ask for your approval first.
+
+To preview the change, replace `--yes` with `--dry-run`.
+
+```sh
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+```
+
+### Option 2. Use the Sendbird Dashboard
+
+Select your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com) and go to **Settings > Application > Security**. Under **Access token permission**, select **Read & Write** and click **Save**.
+
+### After testing
+
+Restore the previous access token permission. To return to the default, select **Deny login** and click **Save**, or run this command for the same test application.
+
+```sh
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
+```
+
 ## Samples
 
 ### [BaseSample](https://github.com/sendbird/examples-calls-ios/tree/main/BaseSample)
