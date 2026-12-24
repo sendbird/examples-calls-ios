@@ -50,6 +50,14 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                <rect key="frame" x="121" y="330.5" width="86" height="18.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="160" id="Tkn-Wd-Max"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
+                            </textField>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="9hR-Vy-bok"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -61,7 +69,9 @@
                             <constraint firstItem="DAS-Ar-AQP" firstAttribute="centerX" secondItem="5kx-At-js4" secondAttribute="centerX" id="HQu-cF-Hxz"/>
                             <constraint firstItem="XNu-pR-c3G" firstAttribute="top" secondItem="9hR-Vy-bok" secondAttribute="top" constant="96" id="NJH-5Q-4ow"/>
                             <constraint firstItem="NQa-oH-WW2" firstAttribute="top" secondItem="XtC-a8-67X" secondAttribute="bottom" constant="55" id="PEU-Uj-VFW"/>
-                            <constraint firstItem="nf9-hP-YFw" firstAttribute="top" secondItem="NQa-oH-WW2" secondAttribute="bottom" constant="24" id="Sae-f1-g6G"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="NQa-oH-WW2" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="trailing" secondItem="NQa-oH-WW2" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
+                            <constraint firstItem="nf9-hP-YFw" firstAttribute="top" secondItem="Tkn-Ac-Fld" secondAttribute="bottom" constant="24" id="Sae-f1-g6G"/>
                             <constraint firstItem="DAS-Ar-AQP" firstAttribute="centerY" secondItem="nf9-hP-YFw" secondAttribute="centerY" id="VBV-TX-IAn"/>
                             <constraint firstItem="5kx-At-js4" firstAttribute="centerY" secondItem="NQa-oH-WW2" secondAttribute="centerY" id="cT5-rc-QAI"/>
                             <constraint firstItem="5kx-At-js4" firstAttribute="leading" secondItem="NQa-oH-WW2" secondAttribute="trailing" constant="24" id="e4L-Sm-RaA"/>
@@ -71,6 +81,7 @@
                     <connections>
                         <outlet property="authenticateButton" destination="5kx-At-js4" id="OKG-1v-rMd"/>
                         <outlet property="calleeIdTextField" destination="nf9-hP-YFw" id="sl3-MI-vc3"/>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="userIdTextField" destination="NQa-oH-WW2" id="qYh-sh-Nmz"/>
                         <segue destination="GPs-IZ-NQi" kind="presentation" identifier="dial" id="ja6-f0-jn4"/>
                     </connections>

@@ -11,6 +11,7 @@ import SendBirdCalls
 
 class CallLogTableViewController: UITableViewController {
     @IBOutlet weak var userIdTextField: UITextField!
+    @IBOutlet weak var accessTokenTextField: UITextField!
     @IBOutlet weak var authButton: UIButton!
     
     var callLogs: [DirectCallLog] = []
@@ -25,11 +26,18 @@ class CallLogTableViewController: UITableViewController {
         guard let userId = userIdTextField.text?.collapsed else { return }
         
         if SendBirdCall.currentUser == nil {
-            let authenticateParams = AuthenticateParams(userId: userId)
+            // In production, get the access token from your own server. Never put a Platform API token in the app.
+            let token = accessTokenTextField.text?.collapsed
+            let authenticateParams = AuthenticateParams(userId: userId, accessToken: token)
             SendBirdCall.authenticate(with: authenticateParams) { [self] (user, error) in
-                guard let user = user, error == nil else { return }
+                guard let user = user, error == nil else {
+                    self.presentErrorAlert(title: "Sign-in failed", message: error?.localizedDescription)
+                    return
+                }
                 
                 userIdTextField.isHidden = true
+                accessTokenTextField.isHidden = true
+                accessTokenTextField.text = nil
                 authButton.setTitle("Sign Out", for: .normal)
                 
                 print("Successfully authenticated with userId: \(user.userId)")
@@ -41,6 +49,7 @@ class CallLogTableViewController: UITableViewController {
                 guard error == nil else { return }
                 
                 userIdTextField.isHidden = false
+                accessTokenTextField.isHidden = false
                 authButton.setTitle("Sign In", for: .normal)
                 
                 print("Successfully deauthenticated from SendBirdCalls")

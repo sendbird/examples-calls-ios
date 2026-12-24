@@ -26,7 +26,7 @@ struct AuthenticationView: View {
                 TextField("user ID", text: $viewModel.userID)
                 
                 /// Access token (Optional)
-                TextField("(Optional) access token", text: $viewModel.accessToken)
+                SecureField("(Optional) access token", text: $viewModel.accessToken)
                 
                 Divider()
             }

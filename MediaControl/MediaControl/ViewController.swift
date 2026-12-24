@@ -7,12 +7,14 @@
 
 import UIKit
 import SendBirdCalls
+import Commons
 
 class ViewController: UIViewController {
     
     @IBOutlet weak var calleeIdTextField: UITextField!
     
     @IBOutlet weak var userIdTextField: UITextField!
+    @IBOutlet weak var accessTokenTextField: UITextField!
     @IBOutlet weak var authenticateButton: UIButton!
     
     override func viewDidLoad() {
@@ -30,11 +32,18 @@ class ViewController: UIViewController {
         guard let userId = userIdTextField.text?.collapsed else { return }
         
         if SendBirdCall.currentUser == nil {
-            let authenticateParams = AuthenticateParams(userId: userId)
+            // In production, get the access token from your own server. Never put a Platform API token in the app.
+            let token = accessTokenTextField.text?.collapsed
+            let authenticateParams = AuthenticateParams(userId: userId, accessToken: token)
             SendBirdCall.authenticate(with: authenticateParams) { (user, error) in
-                guard let user = user, error == nil else { return }
+                guard let user = user, error == nil else {
+                    self.presentErrorAlert(title: "Sign-in failed", message: error?.localizedDescription)
+                    return
+                }
                 
                 self.userIdTextField.isHidden = true
+                self.accessTokenTextField.isHidden = true
+                self.accessTokenTextField.text = nil
                 self.authenticateButton.setTitle("Sign Out", for: .normal)
                 
                 print("Successfully authenticated with userId: \(user.userId)")
@@ -44,6 +53,7 @@ class ViewController: UIViewController {
                 guard error == nil else { return }
                 
                 self.userIdTextField.isHidden = false
+                self.accessTokenTextField.isHidden = false
                 self.authenticateButton.setTitle("Sign In", for: .normal)
                 
                 print("Successfully deauthenticated from SendBirdCalls")

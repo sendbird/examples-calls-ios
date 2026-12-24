@@ -35,6 +35,14 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                <rect key="frame" x="121" y="307.5" width="86" height="18.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="160" id="Tkn-Wd-Max"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
+                            </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GBY-d5-vtR">
                                 <rect key="frame" x="231" y="267.5" width="47" height="30"/>
                                 <state key="normal" title="Sign In"/>
@@ -65,10 +73,12 @@
                             <constraint firstItem="GBY-d5-vtR" firstAttribute="centerY" secondItem="eQB-vj-H31" secondAttribute="centerY" id="Twl-VX-b1Q"/>
                             <constraint firstItem="1vV-LT-9yr" firstAttribute="centerX" secondItem="jJT-gf-Cg6" secondAttribute="centerX" id="Vch-ME-8cB"/>
                             <constraint firstItem="eQB-vj-H31" firstAttribute="top" secondItem="1vV-LT-9yr" secondAttribute="bottom" constant="49" id="fxT-B0-0M6"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="eQB-vj-H31" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="trailing" secondItem="eQB-vj-H31" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
                             <constraint firstItem="1vV-LT-9yr" firstAttribute="top" secondItem="jJT-gf-Cg6" secondAttribute="bottom" constant="24" id="onh-PK-lnJ"/>
                             <constraint firstItem="jJT-gf-Cg6" firstAttribute="centerX" secondItem="5kg-85-Fvo" secondAttribute="centerX" id="otO-DR-rCm"/>
                             <constraint firstItem="TX2-WB-qms" firstAttribute="trailing" secondItem="eQB-vj-H31" secondAttribute="trailing" id="rth-Rb-ble"/>
-                            <constraint firstItem="TX2-WB-qms" firstAttribute="top" secondItem="eQB-vj-H31" secondAttribute="bottom" constant="24" id="s7D-ow-9ur"/>
+                            <constraint firstItem="TX2-WB-qms" firstAttribute="top" secondItem="Tkn-Ac-Fld" secondAttribute="bottom" constant="24" id="s7D-ow-9ur"/>
                             <constraint firstItem="GBY-d5-vtR" firstAttribute="leading" secondItem="eQB-vj-H31" secondAttribute="trailing" constant="24" id="sCh-d3-JMv"/>
                             <constraint firstItem="eQB-vj-H31" firstAttribute="trailing" secondItem="5kg-85-Fvo" secondAttribute="centerX" id="urL-yi-v3Q"/>
                         </constraints>
@@ -77,6 +87,7 @@
                     <connections>
                         <outlet property="authenticateButton" destination="GBY-d5-vtR" id="6MZ-Iw-AUU"/>
                         <outlet property="calleeIdTextField" destination="TX2-WB-qms" id="L7q-e9-Hxp"/>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="userIdTextField" destination="eQB-vj-H31" id="zfG-QU-Nky"/>
                         <segue destination="eZ5-dO-BF2" kind="showDetail" identifier="dial" id="B3i-Zp-np9"/>
                     </connections>
