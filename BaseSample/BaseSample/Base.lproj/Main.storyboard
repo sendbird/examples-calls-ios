@@ -33,6 +33,14 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                <rect key="frame" x="121" y="280.5" width="86" height="18.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="160" id="Tkn-Wd-Max"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
+                            </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2VJ-R5-3VK">
                                 <rect key="frame" x="231" y="240.5" width="47" height="30"/>
                                 <state key="normal" title="Sign In"/>
@@ -54,7 +62,7 @@
                         <viewLayoutGuide key="safeArea" id="hAm-B2-8B7"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="6Bm-WO-N5J" firstAttribute="top" secondItem="wtp-4C-HCG" secondAttribute="bottom" constant="24" id="25q-iR-FCC"/>
+                            <constraint firstItem="6Bm-WO-N5J" firstAttribute="top" secondItem="Tkn-Ac-Fld" secondAttribute="bottom" constant="24" id="25q-iR-FCC"/>
                             <constraint firstItem="jHC-Bt-cNz" firstAttribute="top" secondItem="Oys-8k-92F" secondAttribute="bottom" constant="24" id="4CB-rS-rhn"/>
                             <constraint firstItem="2VJ-R5-3VK" firstAttribute="centerY" secondItem="wtp-4C-HCG" secondAttribute="centerY" id="9JL-um-G6y"/>
                             <constraint firstItem="2VJ-R5-3VK" firstAttribute="leading" secondItem="wtp-4C-HCG" secondAttribute="trailing" constant="24" id="DBR-c7-FuE"/>
@@ -65,12 +73,15 @@
                             <constraint firstItem="Oys-8k-92F" firstAttribute="centerX" secondItem="hAm-B2-8B7" secondAttribute="centerX" id="fGh-7A-SeI"/>
                             <constraint firstItem="d54-d5-8J0" firstAttribute="centerY" secondItem="6Bm-WO-N5J" secondAttribute="centerY" id="kmR-bm-iLp"/>
                             <constraint firstItem="wtp-4C-HCG" firstAttribute="top" secondItem="jHC-Bt-cNz" secondAttribute="bottom" constant="49" id="oOc-zI-C6y"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="wtp-4C-HCG" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="trailing" secondItem="wtp-4C-HCG" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
                             <constraint firstItem="d54-d5-8J0" firstAttribute="centerX" secondItem="2VJ-R5-3VK" secondAttribute="centerX" id="xKd-3d-IDu"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="authenticateButton" destination="2VJ-R5-3VK" id="QZt-6p-b7Q"/>
                         <outlet property="calleeIdTextField" destination="6Bm-WO-N5J" id="RrW-zu-3as"/>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="userIdTextField" destination="wtp-4C-HCG" id="Y5t-58-Vas"/>
                         <segue destination="xxK-OL-UA8" kind="showDetail" identifier="dial" id="Sd9-WV-IcE"/>
                     </connections>

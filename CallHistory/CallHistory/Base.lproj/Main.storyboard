@@ -16,13 +16,21 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <view key="tableHeaderView" contentMode="scaleToFill" id="9ID-wD-ITl">
-                            <rect key="frame" x="0.0" y="0.0" width="414" height="217"/>
+                            <rect key="frame" x="0.0" y="0.0" width="414" height="252"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="User ID" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="guu-2f-v3n">
                                     <rect key="frame" x="159" y="165" width="48" height="18.5"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                     <textInputTraits key="textInputTraits"/>
+                                </textField>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                    <rect key="frame" x="121" y="199.5" width="86" height="18.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" relation="lessThanOrEqual" constant="160" id="Tkn-Wd-Max"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
                                 </textField>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tli-Cn-zEu">
                                     <rect key="frame" x="231" y="159.5" width="47" height="30"/>
@@ -54,6 +62,8 @@
                                 <constraint firstItem="guu-2f-v3n" firstAttribute="trailing" secondItem="9ID-wD-ITl" secondAttribute="centerX" id="UUh-gc-eJh"/>
                                 <constraint firstItem="G14-LY-Am6" firstAttribute="centerX" secondItem="fTQ-qU-Dwt" secondAttribute="centerX" id="nAA-lf-RRi"/>
                                 <constraint firstItem="guu-2f-v3n" firstAttribute="top" secondItem="G14-LY-Am6" secondAttribute="bottom" constant="32" id="pJl-Ya-AYE"/>
+                                <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="guu-2f-v3n" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                                <constraint firstItem="Tkn-Ac-Fld" firstAttribute="trailing" secondItem="guu-2f-v3n" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
                                 <constraint firstItem="tli-Cn-zEu" firstAttribute="leading" secondItem="guu-2f-v3n" secondAttribute="trailing" constant="24" id="upX-CW-rrL"/>
                             </constraints>
                         </view>
@@ -138,6 +148,7 @@
                     <navigationItem key="navigationItem" title="Call History" id="rWy-ir-Sqi"/>
                     <connections>
                         <outlet property="authButton" destination="tli-Cn-zEu" id="CaY-Nx-utQ"/>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="userIdTextField" destination="guu-2f-v3n" id="WED-qz-MZ9"/>
                     </connections>
                 </tableViewController>

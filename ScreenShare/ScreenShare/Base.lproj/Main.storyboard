@@ -34,6 +34,14 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Access token" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tkn-Ac-Fld">
+                                <rect key="frame" x="121" y="280.5" width="86" height="18.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="160" id="Tkn-Wd-Max"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="one-time-code"/>
+                            </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fVk-iV-8jg">
                                 <rect key="frame" x="231" y="240.5" width="47" height="30"/>
                                 <state key="normal" title="Sign In"/>
@@ -74,13 +82,16 @@
                             <constraint firstItem="xcz-Mv-HP1" firstAttribute="trailing" secondItem="kID-Qz-yPX" secondAttribute="trailing" id="ZnB-Oo-zt5"/>
                             <constraint firstItem="rla-mY-cCr" firstAttribute="centerX" secondItem="whg-kK-bgc" secondAttribute="centerX" id="joC-uZ-cb6"/>
                             <constraint firstItem="kID-Qz-yPX" firstAttribute="top" secondItem="7qJ-tt-ico" secondAttribute="bottom" constant="49" id="nJT-vo-4K2"/>
-                            <constraint firstItem="xcz-Mv-HP1" firstAttribute="top" secondItem="kID-Qz-yPX" secondAttribute="bottom" constant="24" id="ojA-kH-kDw"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="top" secondItem="kID-Qz-yPX" secondAttribute="bottom" constant="16" id="Tkn-Tp-Usr"/>
+                            <constraint firstItem="Tkn-Ac-Fld" firstAttribute="trailing" secondItem="kID-Qz-yPX" secondAttribute="trailing" id="Tkn-Tr-Usr"/>
+                            <constraint firstItem="xcz-Mv-HP1" firstAttribute="top" secondItem="Tkn-Ac-Fld" secondAttribute="bottom" constant="24" id="ojA-kH-kDw"/>
                             <constraint firstItem="7qJ-tt-ico" firstAttribute="centerX" secondItem="4nm-6V-6K7" secondAttribute="centerX" id="zLi-AR-EFh"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="authenticateButton" destination="fVk-iV-8jg" id="bYX-Tx-xre"/>
                         <outlet property="calleeIdTextField" destination="xcz-Mv-HP1" id="oU1-6M-J7B"/>
+                        <outlet property="accessTokenTextField" destination="Tkn-Ac-Fld" id="Tkn-Ot-Lnk"/>
                         <outlet property="userIdTextField" destination="kID-Qz-yPX" id="MKQ-te-j97"/>
                         <segue destination="BSF-L2-LXT" kind="presentation" identifier="dial" id="qJo-y5-WGB"/>
                     </connections>
